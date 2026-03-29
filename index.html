@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SpaceMinds</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: radial-gradient(circle at top,#0a0f2c,#020111);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* ===== SPACE BACKGROUND ===== */
+        .space {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .stars {
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(white 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: moveStars 40s linear infinite;
+            opacity: 0.4;
+        }
+
+        @keyframes moveStars {
+            from { transform: translate(0,0); }
+            to { transform: translate(-300px,-300px); }
+        }
+
+        .planet1 {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle,orange,pink);
+            border-radius: 50%;
+            top: 100px;
+            right: 120px;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .planet2 {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle,#00eaff,#005eff);
+            border-radius: 50%;
+            bottom: 100px;
+            left: 100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+        }
+
+        nav img {
+            height: 50px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: orange;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 70px;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero h2 {
+            font-size: 60px;
+        }
+
+        .hero p {
+            color: #ccc;
+            font-size: 18px;
+        }
+
+        .hero button {
+            padding: 14px 25px;
+            background: linear-gradient(45deg,orange,pink);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .hero img {
+            width: 450px;
+            border-radius: 20px;
+        }
+
+        /* ===== BOX ===== */
+        .section {
+            position: relative;
+            z-index: 2;
+            padding: 60px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.08);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 900px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        /* ===== PROGRAMS ===== */
+        .programs {
+            position: relative;
+            z-index: 2;
+            padding: 60px;
+            text-align: center;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.08);
+            padding: 30px;
+            width: 240px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 0 20px rgba(255,200,100,0.5);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- SPACE EFFECTS -->
+<div class="space">
+    <div class="stars"></div>
+    <div class="planet1"></div>
+    <div class="planet2"></div>
+</div>
+
+<nav>
+    <img src="logo.png">
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="workshops.html">Workshops</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-text">
+        <h2>Unleash Student Potential with Space Education</h2>
+        <p>We inspire school students through space science and innovation.</p>
+        <button onclick="location.href='programs.html'">Explore Programs</button>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa">
+</section>
+
+<section class="section">
+    <div class="box">
+        <h2>What is SpaceMinds?</h2>
+        <p>
+            SpaceMinds is a modern space education platform designed for school students.
+            We bring space science, astronomy, and STEM concepts into real-world learning.
+        </p>
+    </div>
+</section>
+
+<section class="programs">
+    <h2>Our Programs</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🚀 Space Basics</h3>
+            <p>Learn fundamentals of space science</p>
+        </div>
+
+        <div class="card">
+            <h3>🛰 Satellite Tech</h3>
+            <p>Understand how satellites work</p>
+        </div>
+
+        <div class="card">
+            <h3>🌌 Astronomy</h3>
+            <p>Explore stars, planets & galaxies</p>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

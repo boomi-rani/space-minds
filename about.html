@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About - SpaceMinds</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: radial-gradient(circle at top,#0a0f2c,#020111);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* ===== SPACE BG ===== */
+        .space {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .stars {
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(white 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: moveStars 40s linear infinite;
+            opacity: 0.4;
+        }
+
+        @keyframes moveStars {
+            from { transform: translate(0,0); }
+            to { transform: translate(-300px,-300px); }
+        }
+
+        .planet1 {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle,orange,pink);
+            border-radius: 50%;
+            top: 120px;
+            right: 120px;
+            animation: float 5s infinite;
+        }
+
+        .planet2 {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle,#00eaff,#005eff);
+            border-radius: 50%;
+            bottom: 100px;
+            left: 100px;
+            animation: float 6s infinite;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 50px;
+        }
+
+        nav img {
+            height: 50px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: orange;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            position: relative;
+            z-index: 2;
+            padding: 60px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 42px;
+        }
+
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.08);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            width: 280px;
+            transition: 0.3s;
+        }
+
+        .box:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 0 20px rgba(255,200,100,0.5);
+        }
+
+        .box h3 {
+            margin-bottom: 10px;
+        }
+
+        .box p {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* ===== BIG INFO BOX ===== */
+        .main-box {
+            background: rgba(255,255,255,0.08);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 40px auto;
+            max-width: 900px;
+        }
+
+        .main-box p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        .stat h2 {
+            font-size: 40px;
+            color: orange;
+        }
+
+        .stat p {
+            color: #ccc;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- SPACE -->
+<div class="space">
+    <div class="stars"></div>
+    <div class="planet1"></div>
+    <div class="planet2"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+    <img src="logo.png">
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="workshops.html">Workshops</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <h1>About SpaceMinds</h1>
+
+    <!-- MAIN BOX -->
+    <div class="main-box">
+        <p>
+            SpaceMinds is a next-generation space education platform designed for school students.
+            We bring space science, astronomy, and STEM into real-world learning through interactive experiences.
+        </p>
+    </div>
+
+    <!-- GRID BOXES -->
+    <div class="grid">
+
+        <div class="box">
+            <h3>🚀 Our Mission</h3>
+            <p>To inspire young minds and create future scientists through space education.</p>
+        </div>
+
+        <div class="box">
+            <h3>🌌 Our Vision</h3>
+            <p>To build India’s leading student space education platform.</p>
+        </div>
+
+        <div class="box">
+            <h3>🛰 What We Do</h3>
+            <p>We conduct programs, workshops, and hands-on STEM learning.</p>
+        </div>
+
+        <div class="box">
+            <h3>👩‍🚀 Who It's For</h3>
+            <p>School students curious about space, science, and innovation.</p>
+        </div>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat">
+            <h2>1000+</h2>
+            <p>Students Reached</p>
+        </div>
+
+        <div class="stat">
+            <h2>50+</h2>
+            <p>Workshops</p>
+        </div>
+
+        <div class="stat">
+            <h2>10+</h2>
+            <p>Programs</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

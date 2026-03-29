@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - SpaceMinds</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: radial-gradient(circle at top, #0f2027, #020111);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 320px;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .btn {
+            width: 95%;
+            padding: 10px;
+            background: linear-gradient(45deg,#ffcc70,#ff8177);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .toggle {
+            margin-top: 10px;
+            cursor: pointer;
+            color: #ffcc70;
+        }
+
+        .msg {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2 id="title">Login</h2>
+
+    <input type="text" id="name" placeholder="Name" style="display:none;">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+
+    <button class="btn" onclick="handleAuth()">Login</button>
+
+    <div class="toggle" onclick="toggleForm()">Don't have an account? Signup</div>
+
+    <div class="msg" id="msg"></div>
+
+</div>
+
+<script>
+    let isLogin = true;
+
+    function toggleForm() {
+        isLogin = !isLogin;
+
+        document.getElementById("title").innerText = isLogin ? "Login" : "Signup";
+        document.querySelector(".btn").innerText = isLogin ? "Login" : "Signup";
+        document.getElementById("name").style.display = isLogin ? "none" : "block";
+        document.querySelector(".toggle").innerText = isLogin 
+            ? "Don't have an account? Signup" 
+            : "Already have an account? Login";
+
+        document.getElementById("msg").innerText = "";
+    }
+
+    function handleAuth() {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        if(!email || !password || (!isLogin && !name)) {
+            document.getElementById("msg").innerText = "Fill all fields!";
+            return;
+        }
+
+        if(isLogin) {
+            const savedUser = JSON.parse(localStorage.getItem("user"));
+
+            if(savedUser && savedUser.email === email && savedUser.password === password) {
+
+                // SAVE LOGIN STATUS
+                localStorage.setItem("loggedInUser", savedUser.name);
+
+                // REDIRECT
+                window.location.href = "index.html";
+
+            } else {
+                document.getElementById("msg").innerText = "Invalid credentials!";
+            }
+
+        } else {
+            const user = {name, email, password};
+            localStorage.setItem("user", JSON.stringify(user));
+            document.getElementById("msg").innerText = "Signup successful! Now login.";
+        }
+    }
+</script>
+
+</body>
+</html>

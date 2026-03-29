@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Programs - SpaceMinds</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            color: white;
+            background: radial-gradient(circle at top, #0b1a2a, #000814);
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+        }
+
+        nav img {
+            height: 45px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00c3ff;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #ccc;
+        }
+
+        /* PROGRAM CARDS */
+        .programs {
+            padding: 60px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 300px;
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 0 25px rgba(0,195,255,0.4);
+        }
+
+        .card h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .card button {
+            margin-top: 15px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 20px;
+            background: #00c3ff;
+            color: black;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card button:hover {
+            background: #008cff;
+            color: white;
+        }
+
+        /* FLOATING PLANETS */
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: float 6s infinite ease-in-out alternate;
+        }
+
+        .planet1 {
+            width: 60px;
+            height: 60px;
+            background: orange;
+            top: 120px;
+            left: 10%;
+        }
+
+        .planet2 {
+            width: 40px;
+            height: 40px;
+            background: cyan;
+            top: 300px;
+            right: 10%;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-40px); }
+        }
+
+        /* EXTRA SECTION */
+        .extra {
+            padding: 60px;
+            text-align: center;
+        }
+
+        .extra h2 {
+            font-size: 35px;
+        }
+
+        .extra-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .extra-box {
+            width: 250px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+
+        .extra-box:hover {
+            transform: scale(1.05);
+            background: rgba(0,195,255,0.2);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- FLOATING PLANETS -->
+<div class="planet planet1"></div>
+<div class="planet planet2"></div>
+
+<nav>
+    <img src="logo.png">
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="workshops.html">Workshops</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <h1>Our Space Programs 🚀</h1>
+    <p>Hands-on learning experiences designed for future innovators</p>
+</section>
+
+<section class="programs">
+
+    <div class="card">
+        <h2>🚀 Space Basics</h2>
+        <p>Learn the fundamentals of space, planets, and the universe.</p>
+        <button>Enroll Now</button>
+    </div>
+
+    <div class="card">
+        <h2>🛰 Satellite Tech</h2>
+        <p>Understand how satellites work and their real-world applications.</p>
+        <button>Enroll Now</button>
+    </div>
+
+    <div class="card">
+        <h2>🌌 Astronomy</h2>
+        <p>Explore stars, galaxies, and deep space discoveries.</p>
+        <button>Enroll Now</button>
+    </div>
+
+</section>
+
+<section class="extra">
+    <h2>Why Choose Our Programs?</h2>
+
+    <div class="extra-boxes">
+        <div class="extra-box">🎯 Practical Learning</div>
+        <div class="extra-box">👨‍🚀 Expert Mentors</div>
+        <div class="extra-box">🧠 Skill Development</div>
+    </div>
+</section>
+
+</body>
+</html>
